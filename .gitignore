@@ -1,0 +1,9 @@
+node_modules/
+dist/
+details/
+_ref_frames/
+*.mp4
+test-results/
+playwright-report/
+.DS_Store
+*.local
