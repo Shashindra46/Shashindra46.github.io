@@ -99,17 +99,12 @@ export function HeroSection() {
               priority={9}
               className="w-full max-w-[400px] sm:max-w-[460px] lg:max-w-[520px] h-[460px] sm:h-[520px] lg:h-[580px] max-h-[600px] flex justify-center"
             >
-              {/* Subtle crimson editorial rim glow behind cutout */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-8 top-10 bottom-12 rounded-full bg-[#E6321E]/20 blur-3xl"
-              />
               <img
                 src={portraitImg}
                 alt={hero.photoAlt}
                 loading="eager"
                 decoding="async"
-                className="relative z-10 w-full h-full object-contain object-bottom origin-bottom scale-[1.08] lg:scale-[1.12] contrast-[1.08] brightness-[0.96] drop-shadow-[0_0_28px_rgba(230,50,30,0.24)] drop-shadow-[0_24px_45px_rgba(0,0,0,0.9)]"
+                className="relative z-10 w-full h-full object-contain object-bottom origin-bottom scale-[1.08] lg:scale-[1.12] contrast-[1.08] brightness-[0.96] drop-shadow-[0_24px_45px_rgba(0,0,0,0.9)]"
               />
             </AgentImageBox>
           </div>
