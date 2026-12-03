@@ -1,4 +1,5 @@
 import portraitImg from '../assets/portrait.png';
+import { AgentImageBox } from '../components/AgentImageBox';
 import { AgentText } from '../components/AgentText';
 import { siteContent } from '../data/content';
 
@@ -88,9 +89,16 @@ export function HeroSection() {
             </AgentText>
           </div>
 
-          {/* Center Column: Prominent Cutout Portrait overlapping PORTFOLIO & fading smoothly into #000000 */}
+          {/* Center Column: Prominent Cutout Portrait built by a Designer agent & fading smoothly into #000000 */}
           <div className="relative z-10 lg:col-span-5 flex justify-center lg:-mt-16">
-            <div className="relative w-full max-w-[400px] sm:max-w-[460px] lg:max-w-[520px] flex justify-center">
+            <AgentImageBox
+              id="hero-portrait"
+              label="Portrait"
+              roleTag="Designer • img"
+              preferredRole="Designer"
+              priority={9}
+              className="w-full max-w-[400px] sm:max-w-[460px] lg:max-w-[520px] h-[460px] sm:h-[520px] lg:h-[580px] max-h-[600px] flex justify-center"
+            >
               {/* Subtle crimson editorial rim glow behind cutout */}
               <div
                 aria-hidden="true"
@@ -101,13 +109,9 @@ export function HeroSection() {
                 alt={hero.photoAlt}
                 loading="eager"
                 decoding="async"
-                className="relative z-10 w-full h-[460px] sm:h-[520px] lg:h-[580px] max-h-[600px] object-contain object-bottom origin-bottom scale-[1.08] lg:scale-[1.12] contrast-[1.08] brightness-[0.96] drop-shadow-[0_0_28px_rgba(230,50,30,0.24)] drop-shadow-[0_24px_45px_rgba(0,0,0,0.9)]"
+                className="relative z-10 w-full h-full object-contain object-bottom origin-bottom scale-[1.08] lg:scale-[1.12] contrast-[1.08] brightness-[0.96] drop-shadow-[0_0_28px_rgba(230,50,30,0.24)] drop-shadow-[0_24px_45px_rgba(0,0,0,0.9)]"
               />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-x-6 bottom-0 z-20 h-32 bg-gradient-to-t from-[#000000] via-[#000000]/85 to-transparent"
-              />
-            </div>
+            </AgentImageBox>
           </div>
 
           {/* Right Column: 3 Vertically Stacked Metrics */}

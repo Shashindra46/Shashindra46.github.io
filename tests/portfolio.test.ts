@@ -238,6 +238,33 @@ describe('multiplayer cursor engine (src/lib/agentEngine.ts)', () => {
     expect(cursors[0].mode).toBe('IDLE_ORBIT');
     expect(cursors[0].targetElementId).toBeNull();
   });
+
+  it('prefers matching agent role (Designer) when claiming a tagged box target', () => {
+    const cursors = createMultiplayerCursors(1440, 900);
+    const rect: RectBox = {
+      left: 520,
+      top: 180,
+      right: 920,
+      bottom: 660,
+      width: 400,
+      height: 480,
+    };
+
+    const step = stepMultiplayerEngine(cursors, {
+      nowMs: 16,
+      dtMs: 16.67,
+      viewport: { width: 1440, height: 900 },
+      mouse: { x: 0, y: 0, active: false },
+      claimQueue: [{ id: 'hero-portrait', rect, priority: 9, preferredRole: 'Designer' }],
+      getElementRect: () => rect,
+      getCaretPos: () => null,
+      isElementDone: () => false,
+    });
+
+    expect(step.claimed).toHaveLength(1);
+    expect(step.claimed[0].elementId).toBe('hero-portrait');
+    expect(step.claimed[0].agent.role).toBe('Designer');
+  });
 });
 
 describe('agent store lifecycle (src/context/AgentContext.tsx)', () => {

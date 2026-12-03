@@ -66,6 +66,7 @@ export interface ClaimableElement {
   id: string;
   rect: RectBox;
   priority: number;
+  preferredRole?: AgentRole;
 }
 
 export interface StepMultiplayerParams {
@@ -276,6 +277,8 @@ export function stepMultiplayerEngine(
 
       let bestIdx = 0;
       let bestDist = Number.POSITIVE_INFINITY;
+      let bestMatchingIdx = -1;
+      let bestMatchingDist = Number.POSITIVE_INFINITY;
       for (let i = 0; i < freeCursors.length; i++) {
         const dist = Math.hypot(
           freeCursors[i].x - item.rect.left,
@@ -285,6 +288,19 @@ export function stepMultiplayerEngine(
           bestDist = dist;
           bestIdx = i;
         }
+        if (
+          item.preferredRole &&
+          freeCursors[i].role === item.preferredRole &&
+          dist < bestMatchingDist
+        ) {
+          bestMatchingDist = dist;
+          bestMatchingIdx = i;
+        }
+      }
+
+      if (bestMatchingIdx !== -1) {
+        bestIdx = bestMatchingIdx;
+        bestDist = bestMatchingDist;
       }
 
       const [chosen] = freeCursors.splice(bestIdx, 1);

@@ -43,6 +43,7 @@ export interface RegisterElementOptions {
   textLength: number;
   priority?: number;
   speed?: number;
+  preferredRole?: AgentRole;
   el: HTMLElement | null;
   getCaretPos: () => Point | null;
 }
@@ -51,6 +52,7 @@ interface InternalRecord {
   id: string;
   textLength: number;
   priority: number;
+  preferredRole?: AgentRole;
   speedMsPerChar: number;
   speedFactor: number;
   el: HTMLElement | null;
@@ -440,6 +442,7 @@ export function createAgentStore() {
       if (existing) {
         existing.textLength = textLength;
         existing.priority = priority;
+        existing.preferredRole = opts.preferredRole;
         existing.speedMsPerChar = speedMsPerChar;
         existing.el = opts.el;
         existing.getCaretPos = opts.getCaretPos;
@@ -490,6 +493,7 @@ export function createAgentStore() {
         id: opts.id,
         textLength,
         priority,
+        preferredRole: opts.preferredRole,
         speedMsPerChar,
         speedFactor: 1,
         el: opts.el,
@@ -547,6 +551,7 @@ export function createAgentStore() {
             id: rec.id,
             rect,
             priority: rec.priority,
+            preferredRole: rec.preferredRole,
           },
           inViewport: rec.inViewport,
           regOrder: rec.regOrder,

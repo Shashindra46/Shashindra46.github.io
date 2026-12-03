@@ -1192,15 +1192,26 @@ test.describe('Tier 1: Feature Coverage (F1–F8)', () => {
       // STOP reveals all & hides cursors, START restores
       await page.getByTestId('dock-stop-start').click();
       await expect(page.getByTestId('dock-stop-start')).toContainText(/START/i);
-      await expect(
-        page.locator('[data-agent-text="true"]:not([data-agent-status="done"])'),
-      ).toHaveCount(0);
+      await expect(page.locator('[data-agent-text="true"]:not([data-agent-status="done"])')).toHaveCount(0);
       await expect(page.locator('[data-agent-box="true"]')).toHaveCount(0);
       await expect(page.locator('[data-agent-cursor="true"]:visible')).toHaveCount(0);
+
+      // Hero portrait wrapper participates in Swarm Rebuild (revealed immediately on STOP, resets & rebuilds on Replay)
+      const portraitBox = page.locator('[data-swarm-box="true"][data-swarm-label="Portrait"]');
+      await expect(portraitBox).toHaveAttribute('data-agent-status', 'done');
+      await expect(portraitBox.locator('img[src*="portrait"]')).toHaveCSS('opacity', '1');
 
       await page.getByTestId('dock-stop-start').click();
       await expect(page.getByTestId('dock-stop-start')).toContainText(/STOP/i);
       await expect(page.locator('[data-agent-cursor="true"]:visible')).toHaveCount(22);
+
+      await expect
+        .poll(
+          async () => portraitBox.getAttribute('data-agent-status'),
+          { timeout: 10_000 },
+        )
+        .toBe('done');
+      await expect(portraitBox.locator('img[src*="portrait"]')).toHaveCSS('opacity', '1');
 
       errors.assertClean();
     } finally {
@@ -1514,15 +1525,26 @@ test.describe('Tier 2: Boundary & Corner Cases', () => {
       await page.getByTestId('dock-stop-start').click();
 
       await expect(page.getByTestId('dock-stop-start')).toContainText(/START/i);
-      await expect(
-        page.locator('[data-agent-text="true"]:not([data-agent-status="done"])'),
-      ).toHaveCount(0);
+      await expect(page.locator('[data-agent-text="true"]:not([data-agent-status="done"])')).toHaveCount(0);
       await expect(page.locator('[data-agent-box="true"]')).toHaveCount(0);
       await expect(page.locator('[data-agent-cursor="true"]:visible')).toHaveCount(0);
+
+      // Hero portrait wrapper participates in Swarm Rebuild (revealed immediately on STOP, resets & rebuilds on Replay)
+      const portraitBox = page.locator('[data-swarm-box="true"][data-swarm-label="Portrait"]');
+      await expect(portraitBox).toHaveAttribute('data-agent-status', 'done');
+      await expect(portraitBox.locator('img[src*="portrait"]')).toHaveCSS('opacity', '1');
 
       await page.getByTestId('dock-stop-start').click();
       await expect(page.getByTestId('dock-stop-start')).toContainText(/STOP/i);
       await expect(page.locator('[data-agent-cursor="true"]:visible')).toHaveCount(22);
+
+      await expect
+        .poll(
+          async () => portraitBox.getAttribute('data-agent-status'),
+          { timeout: 10_000 },
+        )
+        .toBe('done');
+      await expect(portraitBox.locator('img[src*="portrait"]')).toHaveCSS('opacity', '1');
 
       errors.assertClean();
     } finally {
